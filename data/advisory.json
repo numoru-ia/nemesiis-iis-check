@@ -1,0 +1,28 @@
+{
+  "cve": "CVE-2026-142748",
+  "source": "https://api.msrc.microsoft.com/sug/v2.0/en-US/affectedProduct?$filter=cveNumber%20eq%20'CVE-2026-142748'",
+  "read": "2026-12-16",
+  "release": "2026-12-08",
+  "note": "Windows Server rows of Microsoft's affected-product table. Windows Server 2012 and 2012 R2 are not listed (no update). Always confirm in the Microsoft Security Update Guide before deploying.",
+  "servers": [
+    { "name": "Windows Server 2016", "build": 14393, "updates": [
+      { "framework": "3.5 and 4.6.2/4.7/4.7.1/4.7.2", "min": 394802, "max": 461814, "kb": "KB5134786" },
+      { "framework": "4.8", "min": 528040, "max": 528449, "kb": "KB5137295" }
+    ]},
+    { "name": "Windows Server 2019", "build": 17763, "updates": [
+      { "framework": "3.5 and 4.7.2", "min": 461808, "max": 461814, "kb": "KB5137290" },
+      { "framework": "3.5 and 4.8", "min": 528040, "max": 528449, "kb": "KB5137289" }
+    ]},
+    { "name": "Windows Server 2022", "build": 20348, "updates": [
+      { "framework": "3.5 and 4.8", "min": 528040, "max": 528449, "kb": "KB5137287" },
+      { "framework": "3.5 and 4.8.1", "min": 533320, "max": 999999, "kb": "KB5137284" }
+    ]},
+    { "name": "Windows Server 2025", "build": 26100, "updates": [
+      { "framework": "3.5 and 4.8.1", "min": 533320, "max": 999999, "kb": "KB5137282" }
+    ]}
+  ],
+  "unpatched": [
+    { "name": "Windows Server 2012", "build": 9200 },
+    { "name": "Windows Server 2012 R2", "build": 9600 }
+  ]
+}

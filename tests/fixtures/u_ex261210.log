@@ -1,0 +1,8 @@
+#Software: Microsoft Internet Information Services 10.0
+#Version: 1.0
+#Date: 2026-12-10 00:00:00
+#Fields: date time s-ip cs-method cs-uri-stem cs-uri-query s-port cs-username c-ip cs(User-Agent) sc-status sc-substatus sc-win32-status time-taken
+2026-12-10 08:00:01 192.0.2.10 GET /default.aspx - 443 - 198.51.100.7 Mozilla/5.0 200 0 0 15
+2026-12-10 08:00:02 192.0.2.10 GET /a/.../b/.../Windows/WinSxS/x/default.aspx - 443 - 203.0.113.5 - 404 0 2 3
+2026-12-10 08:00:03 192.0.2.10 GET /x%E2%80%9C,1)%E2%80%A8y.aspx - 443 - 203.0.113.5 - 500 0 0 20000
+2026-12-10 08:00:04 192.0.2.10 GET /contact.aspx id=7 443 - 198.51.100.8 Mozilla/5.0 200 0 0 12

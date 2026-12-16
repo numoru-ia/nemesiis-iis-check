@@ -1,0 +1,3 @@
+nemesiis-report/
+*.csv
+!examples/*.csv
