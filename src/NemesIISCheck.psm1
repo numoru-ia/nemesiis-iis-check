@@ -236,7 +236,7 @@ function Get-W3cLogFinding {
         $get = { param($n) $i = [array]::IndexOf($fields, $n); if ($i -ge 0 -and $i -lt $vals.Count) { $vals[$i] } else { '' } }
         $stem = & $get 'cs-uri-stem'; if (-not $stem) { $stem = & $get 'cs-uri' }
         $query = & $get 'cs-uri-query'
-        $target = if ($query -and $query -ne '-') { "$stem?$query" } else { $stem }
+        $target = if ($query -and $query -ne '-') { "${stem}?${query}" } else { $stem }
         $why = @(Test-RequestPath -Path $target)
         if ($why.Count -gt 0) {
             $when = "$(& $get 'date') $(& $get 'time')"
