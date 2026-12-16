@@ -190,6 +190,7 @@ function Test-TaskInfo {
     if ($TaskPath -like '\Microsoft\Windows\DeviceHealth\*' -and $Execute -match 'msbuild') {
         return New-Finding -Category task -Severity high -Item $full -Detail 'MSBuild under \Microsoft\Windows\DeviceHealth\: reported before ransomware in NemesIIS intrusions.' -Source $script:Sources.FieldEff
     }
+    if ($Execute -match '(?i)\\ProgramData\\Microsoft\\Windows Defender\\Platform\\') { return }
     if ("$Execute $Arguments" -match '\\(Windows\\Temp|ProgramData)\\' -and $Execute -match '(msbuild|certutil|powershell|pwsh|cmd|rundll32|\.exe)') {
         return New-Finding -Category task -Severity medium -Item $full -Detail "Runs something from Temp or ProgramData: $Execute $Arguments" -Source $script:Sources.FieldEff
     }
@@ -236,7 +237,7 @@ function Get-W3cLogFinding {
         $get = { param($n) $i = [array]::IndexOf($fields, $n); if ($i -ge 0 -and $i -lt $vals.Count) { $vals[$i] } else { '' } }
         $stem = & $get 'cs-uri-stem'; if (-not $stem) { $stem = & $get 'cs-uri' }
         $query = & $get 'cs-uri-query'
-        $target = if ($query -and $query -ne '-') { "$stem?$query" } else { $stem }
+        $target = if ($query -and $query -ne '-') { "${stem}?${query}" } else { $stem }
         $why = @(Test-RequestPath -Path $target)
         if ($why.Count -gt 0) {
             $when = "$(& $get 'date') $(& $get 'time')"
