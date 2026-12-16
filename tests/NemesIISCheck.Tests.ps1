@@ -97,6 +97,9 @@ Describe 'Test-TaskInfo' {
         (Test-TaskInfo -TaskPath '\Microsoft\Windows\DeviceHealth\' -TaskName 'Sync' -Execute 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\MSBuild.exe').Severity | Should -Be 'high'
         (Test-TaskInfo -TaskPath '\' -TaskName 'Helper' -Execute 'C:\ProgramData\x.exe').Severity | Should -Be 'medium'
     }
+    It 'ignores the Defender platform tasks' {
+        Test-TaskInfo -TaskPath '\Microsoft\Windows\Windows Defender\' -TaskName 'Windows Defender Cleanup' -Execute 'C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26100.4-0\MpCmdRun.exe' -Arguments '-IdleTask' | Should -BeNullOrEmpty
+    }
 }
 
 Describe 'Test-W3wpChild' {

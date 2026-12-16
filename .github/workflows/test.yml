@@ -39,5 +39,8 @@ jobs:
         shell: pwsh
         run: |
           ./Invoke-NemesIISCheck.ps1 -OutDir "$env:RUNNER_TEMP/report" -SkipLogs
-          if ($LASTEXITCODE -eq 1) { exit 1 }
+          $code = $LASTEXITCODE
           Get-Content "$env:RUNNER_TEMP/report/report.md" | Select-Object -First 12
+          # 0 or 2 are valid results on a runner (it has no IIS and may lack the KB); 1 means the check broke.
+          if ($code -eq 1) { exit 1 }
+          exit 0

@@ -190,6 +190,7 @@ function Test-TaskInfo {
     if ($TaskPath -like '\Microsoft\Windows\DeviceHealth\*' -and $Execute -match 'msbuild') {
         return New-Finding -Category task -Severity high -Item $full -Detail 'MSBuild under \Microsoft\Windows\DeviceHealth\: reported before ransomware in NemesIIS intrusions.' -Source $script:Sources.FieldEff
     }
+    if ($Execute -match '(?i)\\ProgramData\\Microsoft\\Windows Defender\\Platform\\') { return }
     if ("$Execute $Arguments" -match '\\(Windows\\Temp|ProgramData)\\' -and $Execute -match '(msbuild|certutil|powershell|pwsh|cmd|rundll32|\.exe)') {
         return New-Finding -Category task -Severity medium -Item $full -Detail "Runs something from Temp or ProgramData: $Execute $Arguments" -Source $script:Sources.FieldEff
     }
